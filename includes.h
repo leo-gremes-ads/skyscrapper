@@ -25,15 +25,3 @@ void fill_col_sequence(char** board, int col, int forward);
 //solver.c
 void fill_ones_and_fours(char** board, char* arg);
 int solver(char** board, char* params, int row, int col);
-
-// Exemplo argumento válido
-// 0         1         2         3
-// 0123456789012345678901234567890 -> indice
-// 4 3 2 1 1 2 2 2 4 3 2 1 1 2 2 2
-
-// row 0 = indice 24
-// row 1 = indice 26
-// row 2 = indice 28
-// row 3 = indice 30
-
-
