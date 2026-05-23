@@ -37,3 +37,42 @@ void fill_ones_and_fours(char** board, char* arg)
         arg++;
     }
 }
+
+int solver(char** board, char* params, int row, int col)
+{
+    int attempt;
+
+    if (col == SIZE)
+        return solver(board, params, row + 1, 0);
+    if (row == SIZE)
+        return 1;
+    if (board[row][col] != '0')
+        return solver(board, params, row, col + 1);
+    attempt = 0;
+    while (++attempt <= SIZE)
+    {
+        board[row][col] = attempt + '0';
+        if ((check_duplicates(board, row, col) +
+            check_row_params(board, params, row) +
+            check_col_params(board, params, col)) > 0)
+            continue;
+        /*    
+        int total = 0;
+        int dup, crow, ccol;
+        total = 0;
+        dup = check_duplicates(board, row, col);
+        total += dup;
+        crow = check_row_params(board, params, row);
+        total += crow;
+        ccol = check_col_params(board, params, col);
+        total += ccol;
+        my_putchar(attempt + '0'); my_putstr(" : "); my_putchar(dup + '0'); my_putchar(crow + '0'); my_putchar(ccol + '0'); my_putchar('\n');
+        if (total > 0)
+            continue;
+        */
+        if (solver(board, params, row, col + 1) == 1)
+            return 1;
+    }
+    board[row][col] = '0';
+    return 0;
+}

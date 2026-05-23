@@ -1,5 +1,8 @@
 #!/bin/bash
-mapfile -t FILES < <(fd ".c$" -tf)
+
+rm -f sky
+
+mapfile -t FILES < <(fd ".c$" -tf -E"test.c")
 
 cc -Wall -Werror -Wextra "${FILES[@]}" -Iinc -o sky -g
 
